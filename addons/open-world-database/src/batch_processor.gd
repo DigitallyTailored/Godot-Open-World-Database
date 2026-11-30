@@ -256,7 +256,7 @@ func _immediate_unload_node(uid: String):
 			node_info.scale = node.scale
 	
 	owdb.loaded_nodes_by_uid.erase(uid)
-	node.free()
+	NodeUtils.free_node(node)
 	
 	owdb.call_deferred("_cleanup_unload_tracking", uid)
 	_debug("NODE UNLOADED: " + uid)

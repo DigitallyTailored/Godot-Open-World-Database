@@ -605,7 +605,7 @@ func _unload_node_not_in_chunk(node_instance_id: int):
 	
 	debug("NODE UNLOADED: " + node.name + " - " + str(get_currently_loaded_nodes()) + " total loaded nodes")
 	
-	node.free()
+	NodeUtils.free_node(node)
 	is_loading = was_loading
 
 func _mark_children_as_unloading(node: Node):
