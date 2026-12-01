@@ -11,7 +11,21 @@ class_name NodeUtils
 static func remove_children(node: Node):
 	var children = node.get_children()
 	for child in children:
-		child.free()
+		free_node(child)
+
+# In the editor a node may still be referenced by a scene's saved selection, which the editor
+# restores right after the scene is opened (or its tab is switched back). Freeing it immediately
+# leaves a dangling pointer there and crashes the editor. Detach it now (so its name is free for
+# the node that replaces it) and free it at the end of the frame: the editor safely refuses to
+# select a node that is outside the tree.
+static func free_node(node: Node):
+	if Engine.is_editor_hint():
+		var parent = node.get_parent()
+		if parent:
+			parent.remove_child(node)
+		node.queue_free()
+	else:
+		node.free()
 
 static func generate_next_available_name(base_name: String, stored_nodes: Dictionary) -> String:
 	# FIXED: First check if the exact name is available (don't strip numbers yet)
